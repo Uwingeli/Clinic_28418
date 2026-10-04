@@ -1,0 +1,62 @@
+package kigali.clinic.rw.controller;
+
+import java.util.List;
+import java.util.UUID;
+import org.springframework.http.MediaType;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.DeleteMapping;
+
+
+import kigali.clinic.rw.domain.Appointment;
+import kigali.clinic.rw.service.AppointmentService;
+
+@RestController 
+@RequestMapping (value = "/api/appointment")
+public class AppointmentController {
+
+    @Autowired
+    private AppointmentService appointmentService;
+
+    @PostMapping(value = "/save",
+        consumes = MediaType.APPLICATION_JSON_VALUE,
+        produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> saveAppointment(@RequestBody Appointment appointment){
+        String returnedMessage = appointmentService.saveAppointment(appointment);
+        return new ResponseEntity<>(returnedMessage, HttpStatus.CREATED);
+    }
+
+    @GetMapping (value = "/find/all", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getAllAppointments(){
+        List<Appointment> appointments = appointmentService.getAllAppointments();
+        return new ResponseEntity<>(appointments, HttpStatus.OK);
+    }
+    @GetMapping (value = "/find/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getAppointmentById(@PathVariable UUID id){
+        Appointment appointment = appointmentService.getAppointmentById(id);
+        if(appointment == null){
+            return new ResponseEntity<>("Appointment with id "+id+" not found",HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(appointment, HttpStatus.OK);
+    }
+    @PutMapping (value = "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> updateAppointment(@PathVariable UUID id, @RequestBody Appointment appointment){
+        String returnedMessage = appointmentService.updateAppointment(id, appointment);
+        return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+    }
+
+    @DeleteMapping (value = "/delete/{id}")
+    public ResponseEntity<?> deleteAppointment(@PathVariable UUID id){
+        String returnedMessage = appointmentService.deleteAppointment(id);
+        return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+    }
+    
+}
