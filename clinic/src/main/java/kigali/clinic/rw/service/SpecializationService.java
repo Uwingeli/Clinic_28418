@@ -28,6 +28,7 @@ public class SpecializationService {
     public Specialization getSpecializationById(UUID id) {
         return specializationRepo.findById(id).orElse(null);
     }
+    
 
     public String updateSpecialization(UUID id, Specialization updatedSpecialization) {
         Optional<Specialization> existingSpecialization = specializationRepo.findById(id);

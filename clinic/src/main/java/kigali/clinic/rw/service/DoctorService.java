@@ -10,12 +10,10 @@ import org.springframework.stereotype.Service;
 
 import kigali.clinic.rw.domain.Doctor;
 import kigali.clinic.rw.domain.Office;
-import kigali.clinic.rw.domain.Specialization;
 
 
 import kigali.clinic.rw.repository.DoctorRepository;
 import kigali.clinic.rw.repository.OfficeRepository;
-import kigali.clinic.rw.repository.SpecializationRepository;
 
 @Service 
 public class DoctorService {
@@ -23,8 +21,6 @@ public class DoctorService {
     @Autowired 
     private DoctorRepository doctorRepo;
 
-    @Autowired 
-    private SpecializationRepository specializationRepo;
 
     @Autowired 
     private OfficeRepository officeRepo;
@@ -45,7 +41,9 @@ public class DoctorService {
     }
     public Doctor getDoctorById(UUID id){
         return doctorRepo.findById(id).orElse(null);
+    
     }
+
     public String updateDoctor(UUID id, Doctor updatedDoctor){
 
     Optional<Doctor> existingDoctor = doctorRepo.findById(id);

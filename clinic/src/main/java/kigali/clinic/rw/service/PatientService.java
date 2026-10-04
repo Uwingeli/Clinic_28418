@@ -22,15 +22,19 @@ public class PatientService {
     }
 
     public List<Patient> getAllPatients(){
-        return patientRepo.findAll();                                // free from JpaRepository
+        return patientRepo.findAll();                                
     }
 
-    // READ ONE
+    
     public Patient getPatientById(UUID id){
-        return patientRepo.findById(id).orElse(null);                // no natural key, so raw UUID lookup
-    }
+        return patientRepo.findById(id).orElse(null);               
 
-    // UPDATE
+    }
+    //Quest4A1 get by lastname
+    public List<Patient> getPatientByLastName(String lastName){
+        return patientRepo.findByLastName(lastName);                
+    } 
+
     public String updatePatient(UUID id, Patient updatedPatient){
 
         Optional<Patient> existingPatient = patientRepo.findById(id);

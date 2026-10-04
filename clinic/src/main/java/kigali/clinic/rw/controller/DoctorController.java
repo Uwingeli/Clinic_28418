@@ -50,6 +50,8 @@ public class DoctorController {
         }
         return new ResponseEntity<>(doctor, HttpStatus.OK);
     }
+    
+
     @PutMapping (value="/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updateDoctor(@PathVariable UUID id, @RequestBody Doctor doctor){
         String returnedMessage = doctorService.updateDoctor(id, doctor);

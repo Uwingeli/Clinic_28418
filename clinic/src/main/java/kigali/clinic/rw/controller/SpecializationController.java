@@ -47,7 +47,9 @@ public class SpecializationController {
     public ResponseEntity<?> getSpecializationById(@PathVariable UUID id) {
         Specialization specialization = specializationService.getSpecializationById(id);
         return new ResponseEntity<>(specialization, HttpStatus.OK);
+
     }
+
     @PutMapping( value= "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updateSpecialization(@PathVariable UUID id, @RequestBody Specialization specialization){
         String returnedMessage = specializationService.updateSpecialization(id, specialization);

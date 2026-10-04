@@ -16,10 +16,13 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 import kigali.clinic.rw.service.PatientService;
 import kigali.clinic.rw.domain.Patient;
+
 
 @RestController
 @RequestMapping(value = "/api/patient")
@@ -52,7 +55,15 @@ public class PatientController {
         }
         return new ResponseEntity<>(patient, HttpStatus.OK);
     }
-
+    //Quest4A1 PatiientbyLastName
+    @GetMapping (value = "find/lastname/{lastname}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getPatientByLastName(@PathVariable String lastname){
+        List<Patient> patients = patientService.getPatientByLastName(lastname);
+        if (patients.isEmpty()) {
+            return new ResponseEntity<>("No patients found with last name " + lastname, HttpStatus.NOT_FOUND);  
+        }
+        return new ResponseEntity<>(patients, HttpStatus.OK);
+    }
     
     @PutMapping(value = "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updatePatient(@PathVariable UUID id, @RequestBody Patient patient){

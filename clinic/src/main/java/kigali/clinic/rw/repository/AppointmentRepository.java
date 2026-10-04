@@ -2,8 +2,10 @@ package kigali.clinic.rw.repository;
 
 import java.util.UUID;
 import java.util.List;
+import java.time.LocalDate;
 import java.util.Date;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 
@@ -19,5 +21,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
     List<Appointment> findByDoctorId(UUID doctor);
     List<Appointment> findByDoctorAndAppointmentDateAndStatusNot(Doctor doctor, Date appointmentDate, AppointmentStatus status);
     List<Appointment> findByPatientAndAppointmentDateAndStatusNot(Patient patient, Date appointmentDate, AppointmentStatus status);
-
+    List<Appointment> findByStatus(AppointmentStatus status);
+    List<Appointment> findByAppointmentDateBetween(Date start, Date end);
+    
 }

@@ -2,8 +2,10 @@ package kigali.clinic.rw.controller;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.Date;
 import org.springframework.http.MediaType;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,9 +28,7 @@ public class AppointmentController {
     @Autowired
     private AppointmentService appointmentService;
 
-    @PostMapping(value = "/save",
-        consumes = MediaType.APPLICATION_JSON_VALUE,
-        produces = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value = "/save",consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> saveAppointment(@RequestBody Appointment appointment){
         String returnedMessage = appointmentService.saveAppointment(appointment);
         return new ResponseEntity<>(returnedMessage, HttpStatus.CREATED);
@@ -47,6 +47,25 @@ public class AppointmentController {
         }
         return new ResponseEntity<>(appointment, HttpStatus.OK);
     }
+    //Quest4A2 get by appointment status
+    @GetMapping (value = "/find/status/{status}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getAppointmentByStatus(@PathVariable String status){
+        List<Appointment> appointments = appointmentService.getAppointmentByStatus(status);
+        if (appointments.isEmpty()) {
+            return new ResponseEntity<>("No appointments found with status " + status, HttpStatus.NOT_FOUND);  
+        }
+        return new ResponseEntity<>(appointments, HttpStatus.OK);
+    }
+    //Quest4A4 get by date range
+    @GetMapping (value = "/find/daterange/{start}/{end}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getAppointmentByDateRange(@PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") Date start, @PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") Date end){
+        List<Appointment> appointments = appointmentService.getAppointmentByDateRange(start, end);
+        if (appointments.isEmpty()) {
+            return new ResponseEntity<>("No appointments found with date range " + start + " to " + end, HttpStatus.NOT_FOUND);  
+        }
+        return new ResponseEntity<>(appointments, HttpStatus.OK);
+    }
+
     @PutMapping (value = "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updateAppointment(@PathVariable UUID id, @RequestBody Appointment appointment){
         String returnedMessage = appointmentService.updateAppointment(id, appointment);
@@ -58,5 +77,6 @@ public class AppointmentController {
         String returnedMessage = appointmentService.deleteAppointment(id);
         return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
     }
+    
     
 }

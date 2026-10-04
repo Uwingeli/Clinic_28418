@@ -11,4 +11,5 @@ import kigali.clinic.rw.domain.Specialization;
 
 public interface SpecializationRepository extends JpaRepository<Specialization, UUID> {
 
+    
 }
