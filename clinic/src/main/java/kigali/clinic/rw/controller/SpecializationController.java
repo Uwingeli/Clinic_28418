@@ -49,6 +49,15 @@ public class SpecializationController {
         return new ResponseEntity<>(specialization, HttpStatus.OK);
 
     }
+    //Quest5B3 get specialization without doctors
+    @GetMapping (value = "/find/unused", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getUnusedSpecializations() {
+        List<Specialization> specializations = specializationService.getUnusedSpecializations();
+        if (specializations.isEmpty()) {
+            return new ResponseEntity<>("No unused specializations found", HttpStatus.NOT_FOUND);  
+        }
+        return new ResponseEntity<>(specializations, HttpStatus.OK);
+    }
 
     @PutMapping( value= "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updateSpecialization(@PathVariable UUID id, @RequestBody Specialization specialization){

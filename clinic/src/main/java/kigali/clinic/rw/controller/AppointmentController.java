@@ -9,10 +9,12 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -65,6 +67,12 @@ public class AppointmentController {
         }
         return new ResponseEntity<>(appointments, HttpStatus.OK);
     }
+    //Q6C1 Appointment per status
+    @GetMapping (value = "/find/stats/bystatus", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getAppointmentStatsByStatus() {
+        List<Object[]> appointments = appointmentService.getAppointmentByStatus();
+        return new ResponseEntity<>(appointments, HttpStatus.OK);
+    }
 
     @PutMapping (value = "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updateAppointment(@PathVariable UUID id, @RequestBody Appointment appointment){
@@ -76,6 +84,14 @@ public class AppointmentController {
     public ResponseEntity<?> deleteAppointment(@PathVariable UUID id){
         String returnedMessage = appointmentService.deleteAppointment(id);
         return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+    }
+    //Absent doctor
+    @PatchMapping("/cancel-day")
+    public ResponseEntity<?> cancelDoctorAppointmentsForDay(@RequestParam UUID doctorId, @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") Date date) {
+
+    int cancelled = appointmentService.cancelDoctorAppointmentsForDay(doctorId, date);
+
+    return new ResponseEntity<>(cancelled + " appointments cancelled", HttpStatus.OK);
     }
     
     

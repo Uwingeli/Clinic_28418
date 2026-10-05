@@ -9,12 +9,16 @@ import org.springframework.stereotype.Service;
 
 import kigali.clinic.rw.domain.Patient;
 import kigali.clinic.rw.repository.PatientRepository;
+import kigali.clinic.rw.repository.DoctorRepository;
 
 @Service 
 public class PatientService {
 
     @Autowired 
     private PatientRepository patientRepo;
+
+    @Autowired 
+    private DoctorRepository doctorRepo;
 
     public String savePatient(Patient patient) {
         patientRepo.save(patient);
@@ -34,6 +38,17 @@ public class PatientService {
     public List<Patient> getPatientByLastName(String lastName){
         return patientRepo.findByLastName(lastName);                
     } 
+    //Quest5A4 get patients by doctor id
+    public List<Patient> getPatientsByDoctor(UUID doctorId) {
+        if(!doctorRepo.existsById(doctorId)){
+            return null;
+        }
+        return patientRepo.findPatientsByDoctorId(doctorId);
+    }
+    //Quest6C2 get frequent min and max patients
+    public List<Patient> getFrequentPatients(long min){
+        return patientRepo.findFrequentPatients(min);
+    }
 
     public String updatePatient(UUID id, Patient updatedPatient){
 

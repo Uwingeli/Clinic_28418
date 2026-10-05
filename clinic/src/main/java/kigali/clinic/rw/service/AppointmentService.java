@@ -76,6 +76,10 @@ public class AppointmentService {
     public List<Appointment> getAppointmentByDateRange(Date start, Date end){
         return appointmentRepo.findByAppointmentDateBetween(start, end);
     }
+    //Q6C1 Appointment per status
+    public List<Object[]> getAppointmentByStatus(){
+        return appointmentRepo.countAppointmentsByStatus();
+    }
 
     public String updateAppointment(UUID id, Appointment updatedAppointment){
 
@@ -136,5 +140,9 @@ public class AppointmentService {
             return "No appointment found with id " + id;
         }
     }
-    
+    //Absent doctor
+    @Transactional
+    public int cancelDoctorAppointmentsForDay(UUID doctorId, Date date) {
+        return appointmentRepo.cancelDoctorAppointmentsForDay(doctorId, date);
+    }
 }

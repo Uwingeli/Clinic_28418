@@ -5,8 +5,10 @@ import java.util.List;
 import java.time.LocalDate;
 import java.util.Date;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.Query;
 
 
 import kigali.clinic.rw.domain.Appointment;
@@ -23,5 +25,12 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
     List<Appointment> findByPatientAndAppointmentDateAndStatusNot(Patient patient, Date appointmentDate, AppointmentStatus status);
     List<Appointment> findByStatus(AppointmentStatus status);
     List<Appointment> findByAppointmentDateBetween(Date start, Date end);
+
+    @Query("SELECT a.status, COUNT(a) FROM Appointment a GROUP BY a.status")
+    List<Object[]> countAppointmentsByStatus();
+
+    @Modifying 
+    @Query("UPDATE Appointment a SET a.status = kigali.clinic.rw.domain.AppointmentStatus.CANCELLED WHERE a.doctor.id = :doctorId AND a.appointmentDate = :date AND a.status <> kigali.clinic.rw.domain.AppointmentStatus.COMPLETED")
+    int cancelDoctorAppointmentsForDay(@Param("doctorId") UUID doctorId, @Param("date") Date date);
     
 }

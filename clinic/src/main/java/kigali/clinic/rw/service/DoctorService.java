@@ -43,6 +43,14 @@ public class DoctorService {
         return doctorRepo.findById(id).orElse(null);
     
     }
+    //get doctor by specialization Quest5B1
+    public List<Doctor> getDoctorBySpecialization(String specializationName){
+        return doctorRepo.findBySpecializationIgnoreCase(specializationName);
+    }
+    //Quest5B2 get doctors without office sorted by last name
+    public List<Doctor> getDoctorsWithoutOffice(){
+        return doctorRepo.findDoctorsWithoutOffice();
+    }
 
     public String updateDoctor(UUID id, Doctor updatedDoctor){
 

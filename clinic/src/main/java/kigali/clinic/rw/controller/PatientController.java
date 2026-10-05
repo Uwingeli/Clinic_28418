@@ -64,6 +64,28 @@ public class PatientController {
         }
         return new ResponseEntity<>(patients, HttpStatus.OK);
     }
+    //Quest5A4 get patients by doctor id
+    @GetMapping (value = "/find/patientofdoctor/{doctorId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getPatientsByDoctor(@PathVariable UUID doctorId){
+        List<Patient> patients = patientService.getPatientsByDoctor(doctorId);
+        if (patients == null) {
+            return new ResponseEntity<>("Doctor with id " + doctorId + " not found", HttpStatus.NOT_FOUND);  
+        }
+        if (patients.isEmpty()) {
+            return new ResponseEntity<>("No patients found for doctor with id " + doctorId, HttpStatus.NOT_FOUND);  
+        }
+        return new ResponseEntity<>(patients, HttpStatus.OK);
+    }
+    //Quest6C2 get frequent min and max patients
+    @GetMapping(value = "/frequent", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getFrequentPatients(@RequestParam long min){
+        List<Patient> patients = patientService.getFrequentPatients(min);
+        if (patients.isEmpty()) {
+            return new ResponseEntity<>("No patients found with at least " + min + " appointments", HttpStatus.NOT_FOUND);  
+        }
+
+        return new ResponseEntity<>(patients, HttpStatus.OK);
+    }
     
     @PutMapping(value = "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updatePatient(@PathVariable UUID id, @RequestBody Patient patient){
