@@ -61,5 +61,17 @@ public class OfficeController {
         return new ResponseEntity<>(returnedMessage,HttpStatus.OK);
     }
 
+    //6C3 Busiest Office
+    @GetMapping (value="/find/busiest", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getBusiestOffice() {
+        Object[] busiestOffice = officeService.getBusiestOffice();
+
+        if (busiestOffice == null) {
+            return new ResponseEntity<>("No offices found", HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(busiestOffice, HttpStatus.OK);
+        
+    }
+
 
 }

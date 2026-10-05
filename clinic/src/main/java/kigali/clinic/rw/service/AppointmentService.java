@@ -7,6 +7,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import kigali.clinic.rw.domain.Appointment;
@@ -144,5 +146,15 @@ public class AppointmentService {
     @Transactional
     public int cancelDoctorAppointmentsForDay(UUID doctorId, Date date) {
         return appointmentRepo.cancelDoctorAppointmentsForDay(doctorId, date);
+    }
+    //Bonus1 return page of appointment
+    public Page<Appointment> getAppointmentsPage(Pageable pageable) {
+        return appointmentRepo.findAll(pageable);
+    }
+    //Bonus2 delete cancelled appointments
+    @Transactional
+    public int deleteCancelledBefore(Date date) {
+        return appointmentRepo.deleteCancelledBefore(date);
+
     }
 }

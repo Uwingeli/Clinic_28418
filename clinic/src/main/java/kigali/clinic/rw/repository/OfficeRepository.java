@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import kigali.clinic.rw.domain.Doctor;
@@ -20,6 +21,9 @@ public interface OfficeRepository  extends JpaRepository<Office,UUID>{
     Optional<Office> findByDoctor(Doctor doctor);
 
     Optional<Office>  findByOfficeNumber(int officeNumber);
+    
+    @Query("SELECT o.name, o.officeNumber, COUNT(a) FROM Appointment a JOIN a.doctor d JOIN d.office o GROUP BY o.id, o.name, o.officeNumber ORDER BY COUNT(a) DESC")
+    List<Object[]> findBusiestOffice();
 
    
 

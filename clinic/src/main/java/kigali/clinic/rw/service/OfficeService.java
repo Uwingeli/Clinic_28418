@@ -52,12 +52,21 @@ public class OfficeService {
 
     Optional<Office> getOneOffice = officeRepo.findByOfficeNumber(officeNumber);
 
-    if (getOneOffice.isPresent()) {
-        officeRepo.deleteById(getOneOffice.get().getId());
-        return "Office with number " + officeNumber + " deleted successfully";
-    } else {
-        return "we don't have office with that office Number " + officeNumber;
+        if (getOneOffice.isPresent()) {
+            officeRepo.deleteById(getOneOffice.get().getId());
+             return "Office with number " + officeNumber + " deleted successfully";
+        } else {
+             return "we don't have office with that office Number " + officeNumber;
+        }
     }
-}
+    //6C3 Busiest Office
+    public Object[] getBusiestOffice() {
+        List<Object[]> busiestOffices = officeRepo.findBusiestOffice();
+        if (busiestOffices.isEmpty()) {
+            return null; 
+        }
+        return busiestOffices.get(0); 
+    }
+
 
 }

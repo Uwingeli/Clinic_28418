@@ -18,6 +18,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort.Direction;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.domain.Sort;
+
 
 
 import kigali.clinic.rw.domain.Appointment;
@@ -92,6 +99,28 @@ public class AppointmentController {
     int cancelled = appointmentService.cancelDoctorAppointmentsForDay(doctorId, date);
 
     return new ResponseEntity<>(cancelled + " appointments cancelled", HttpStatus.OK);
+    }
+
+    //Bonus1 return page of appointment
+    @GetMapping (value = "/find/page", produces = MediaType.APPLICATION_JSON_VALUE)
+     
+    public ResponseEntity<Page<Appointment>> getAppintmentsPage(@RequestParam int page, @RequestParam int size, @RequestParam String sort) {
+        String[] sortParts = sort.split(",");
+
+        String field = sortParts[0];
+        Sort.Direction direction = Sort.Direction.fromString(sortParts[1]);
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, field));
+
+        Page<Appointment> appointments = appointmentService.getAppointmentsPage(pageable);
+
+        return new ResponseEntity<>(appointments, HttpStatus.OK);
+    }
+    //Bonus2 delete cancelled appointments
+    @DeleteMapping (value = "/delete/cancelled")
+    public ResponseEntity<?> deleteCancelledBefore(@RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") Date date) {
+        int deletedCancelled = appointmentService.deleteCancelledBefore(date);
+        return new ResponseEntity<>(deletedCancelled + " cancelled appointments deleted", HttpStatus.OK);
     }
     
     
