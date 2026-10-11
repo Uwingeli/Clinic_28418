@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import kigali.clinic.rw.domain.Doctor;
+import kigali.clinic.rw.domain.Office;
 
 
 @Repository 
@@ -20,4 +21,8 @@ public interface DoctorRepository extends JpaRepository<Doctor,UUID> {
 
     @Query("SELECT d FROM Doctor d WHERE d.office IS NULL ORDER BY d.lastName ASC")
     List<Doctor> findDoctorsWithoutOffice();
+
+    boolean existsByOfficeAndIdNot(Office office, UUID id);
 }
+
+

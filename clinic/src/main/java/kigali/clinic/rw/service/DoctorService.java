@@ -10,6 +10,9 @@ import org.springframework.stereotype.Service;
 
 import kigali.clinic.rw.domain.Doctor;
 import kigali.clinic.rw.domain.Office;
+import kigali.clinic.rw.domain.Specialization;
+import kigali.clinic.rw.repository.SpecializationRepository;
+import org.springframework.transaction.annotation.Transactional;
 
 
 import kigali.clinic.rw.repository.DoctorRepository;
@@ -24,6 +27,9 @@ public class DoctorService {
 
     @Autowired 
     private OfficeRepository officeRepo;
+
+    @Autowired
+    private SpecializationRepository specializationRepo;
 
     public String saveDoctor(Doctor doctor, int officeNUmber) {
         
@@ -88,6 +94,64 @@ public class DoctorService {
     }
 
 
-}
 
-            
+    @Transactional
+    public String addSpecialization(UUID doctorId, UUID specializationId) {
+        Optional<Doctor> foundDoctor = doctorRepo.findById(doctorId);
+        if (foundDoctor.isEmpty()) {
+            return "The doctor with that id does not exist";
+        }
+        Optional<Specialization> foundSpecialization = specializationRepo.findById(specializationId);
+        if (foundSpecialization.isEmpty()) {
+            return "That specialization does not exist";
+        }
+        Doctor doctor = foundDoctor.get();
+        Specialization specialization = foundSpecialization.get();
+        if (doctor.getSpecializations().contains(specialization)) {
+            return "The doctor already has that specialization";
+        }
+        doctor.getSpecializations().add(specialization);
+        doctorRepo.save(doctor);
+        return "Specialization added to the doctor";
+    }
+
+    @Transactional
+    public String removeSpecialization(UUID doctorId, UUID specializationId) {
+        Optional<Doctor> foundDoctor = doctorRepo.findById(doctorId);
+        if (foundDoctor.isEmpty()) {
+            return "The doctor with that id does not exist";
+        }
+        Optional<Specialization> foundSpecialization = specializationRepo.findById(specializationId);
+        if (foundSpecialization.isEmpty()) {
+            return "That specialization does not exist";
+        }
+        Doctor doctor = foundDoctor.get();
+        Specialization specialization = foundSpecialization.get();
+        if (!doctor.getSpecializations().contains(specialization)) {
+            return "The doctor does not have that specialization";
+        }
+        doctor.getSpecializations().remove(specialization);
+        doctorRepo.save(doctor);
+        return "Specialization removed from the doctor";
+    }
+
+    @Transactional
+    public String changeDoctorOffice(UUID doctorId, int officeNumber) {
+        Optional<Doctor> foundDoctor = doctorRepo.findById(doctorId);
+        if (foundDoctor.isEmpty()) {
+            return "The doctor with that id does not exist";
+        }
+        Optional<Office> foundOffice = officeRepo.findByOfficeNumber(officeNumber);
+        if (foundOffice.isEmpty()) {
+            return "The office with that office number does not exist";
+        }
+        if (doctorRepo.existsByOfficeAndIdNot(foundOffice.get(), doctorId)) {
+            return "That office is taken by other doctor";
+        }
+        Doctor doctor = foundDoctor.get();
+        doctor.setOffice(foundOffice.get());
+        doctorRepo.save(doctor);
+        return "Office changed successfully";
+    }
+
+}

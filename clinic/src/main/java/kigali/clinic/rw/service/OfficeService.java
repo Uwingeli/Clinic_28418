@@ -69,4 +69,8 @@ public class OfficeService {
     }
 
 
+    public List<Office> getFreeOffices() {
+        return officeRepo.findFreeOffices();
+    }
+
 }

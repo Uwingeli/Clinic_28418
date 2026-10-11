@@ -25,7 +25,7 @@ import kigali.clinic.rw.domain.Patient;
 
 
 @RestController
-@RequestMapping(value = "/api/patient")
+@RequestMapping(value = "/api/patients")
 
 public class PatientController {
 
@@ -56,20 +56,20 @@ public class PatientController {
         return new ResponseEntity<>(patient, HttpStatus.OK);
     }
     //Quest4A1 PatiientbyLastName
-    @GetMapping (value = "find/lastname/{lastname}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> getPatientByLastName(@PathVariable String lastname){
-        List<Patient> patients = patientService.getPatientByLastName(lastname);
+    @GetMapping (value = "/by-last-name", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getPatientByLastName(@RequestParam String lastName){
+        List<Patient> patients = patientService.getPatientByLastName(lastName);
         if (patients.isEmpty()) {
-            return new ResponseEntity<>("No patients found with last name " + lastname, HttpStatus.NOT_FOUND);  
+            return new ResponseEntity<>(patients, HttpStatus.OK);  
         }
         return new ResponseEntity<>(patients, HttpStatus.OK);
     }
     //Quest5A4 get patients by doctor id
-    @GetMapping (value = "/find/patientofdoctor/{doctorId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping (value = "/of-doctor/{doctorId}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getPatientsByDoctor(@PathVariable UUID doctorId){
         List<Patient> patients = patientService.getPatientsByDoctor(doctorId);
         if (patients == null) {
-            return new ResponseEntity<>("Doctor with id " + doctorId + " not found", HttpStatus.NOT_FOUND);  
+            return new ResponseEntity<>("The doctor with that id does not exist", HttpStatus.NOT_FOUND);  
         }
         if (patients.isEmpty()) {
             return new ResponseEntity<>("No patients found for doctor with id " + doctorId, HttpStatus.NOT_FOUND);  

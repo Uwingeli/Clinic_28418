@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 
 @RestController 
-@RequestMapping (value = "/api/office")
+@RequestMapping (value = "/api/offices")
 public class OfficeController {
   
     @Autowired 
@@ -62,16 +62,24 @@ public class OfficeController {
     }
 
     //6C3 Busiest Office
-    @GetMapping (value="/find/busiest", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping (value="/busiest", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getBusiestOffice() {
         Object[] busiestOffice = officeService.getBusiestOffice();
 
         if (busiestOffice == null) {
-            return new ResponseEntity<>("No offices found", HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>("No appointments yet", HttpStatus.OK);
         }
         return new ResponseEntity<>(busiestOffice, HttpStatus.OK);
         
     }
+
+    //Free office Q3(Part2)
+    @GetMapping("/free")
+    public ResponseEntity<?> getFreeOffices() {
+        List<Office> offices = officeService.getFreeOffices();
+        return new ResponseEntity<>(offices, HttpStatus.OK);
+    }
+
 
 
 }

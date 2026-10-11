@@ -14,7 +14,7 @@ import kigali.clinic.rw.domain.Patient;
 public interface PatientRepository extends JpaRepository<Patient, UUID>{
     
     //Quest4A1
-    List<Patient> findByLastName(String lastName); 
+    List<Patient> findByLastNameIgnoreCaseOrderByFirstNameAsc(String lastName); 
     //Quest5A4
     @Query("SELECT DISTINCT a.patient FROM Appointment a WHERE a.doctor.id = :doctorId")
     List<Patient> findPatientsByDoctorId(@Param("doctorId") UUID doctorId);

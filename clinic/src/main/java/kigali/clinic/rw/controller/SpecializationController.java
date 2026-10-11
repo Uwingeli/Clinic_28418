@@ -21,7 +21,7 @@ import kigali.clinic.rw.domain.Specialization;
 
 
 @RestController 
-@RequestMapping(value = "/api/specialization")
+@RequestMapping(value = "/api/specializations")
 
 public class SpecializationController {
     
@@ -50,7 +50,7 @@ public class SpecializationController {
 
     }
     //Quest5B3 get specialization without doctors
-    @GetMapping (value = "/find/unused", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping (value = "/unused", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getUnusedSpecializations() {
         List<Specialization> specializations = specializationService.getUnusedSpecializations();
         if (specializations.isEmpty()) {

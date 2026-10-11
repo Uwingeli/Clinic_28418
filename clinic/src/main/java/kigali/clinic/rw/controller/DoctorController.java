@@ -14,13 +14,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import kigali.clinic.rw.domain.Doctor;
 import kigali.clinic.rw.service.DoctorService;
 
 @RestController 
-@RequestMapping (value = "/api/doctor")
+@RequestMapping (value = "/api/doctors")
 
 public class DoctorController {
 
@@ -52,8 +53,8 @@ public class DoctorController {
         return new ResponseEntity<>(doctor, HttpStatus.OK);
     }
     //find doctor by specialization Quest5B1
-    @GetMapping (value="/find/specialization", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> getDoctorBySpecialization(@RequestParam String specializationName){
+    @GetMapping (value="/by-specialization", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getDoctorBySpecialization(@RequestParam("name") String specializationName){
         List<Doctor> doctors = doctorService.getDoctorBySpecialization(specializationName);
         if (doctors.isEmpty()) {
             return new ResponseEntity<>("No doctors found with specialization " + specializationName, HttpStatus.NOT_FOUND);  
@@ -61,7 +62,7 @@ public class DoctorController {
         return new ResponseEntity<>(doctors, HttpStatus.OK);
     }
     //find doctors without office sorted by last name Quest5B2
-    @GetMapping (value="/find/withoutoffice", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping (value="/without-office", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getDoctorsWithoutOffice(){
 
         List<Doctor> doctors = doctorService.getDoctorsWithoutOffice();
@@ -87,4 +88,44 @@ public class DoctorController {
 
 
     
+    //Adding specialization to doctor A1(Part2)
+    @PutMapping("/{doctorId}/specializations/{specializationId}")
+    public ResponseEntity<?> addSpecialization(@PathVariable UUID doctorId, @PathVariable UUID specializationId) {
+        String message = doctorService.addSpecialization(doctorId, specializationId);
+        if (message.equals("The doctor with that id does not exist") || message.equals("That specialization does not exist")) {
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+        if (message.equals("The doctor already has that specialization")) {
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
+        return new ResponseEntity<>(message, HttpStatus.OK);
+    }
+
+    //Removing specialization from doctor A2(Part2)
+    @DeleteMapping("/{doctorId}/specializations/{specializationId}")
+    public ResponseEntity<?> removeSpecialization(@PathVariable UUID doctorId, @PathVariable UUID specializationId) {
+        String message = doctorService.removeSpecialization(doctorId, specializationId);
+        if (message.equals("The doctor with that id does not exist") || message.equals("That specialization does not exist")) {
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+        if (message.equals("The doctor does not have that specialization")) {
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
+        return new ResponseEntity<>(message, HttpStatus.OK);
+    }
+
+    @PatchMapping("/{doctorId}/office")
+    public ResponseEntity<?> changeDoctorOffice(@PathVariable UUID doctorId,
+            @RequestParam int officeNumber) {
+        String message = doctorService.changeDoctorOffice(doctorId, officeNumber);
+        if (message.equals("The doctor with that id does not exist") ||
+                message.equals("The office with that office number does not exist")) {
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+        if (message.equals("That office is taken by other doctor")) {
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
+        return new ResponseEntity<>(message, HttpStatus.OK);
+    }
+
 }

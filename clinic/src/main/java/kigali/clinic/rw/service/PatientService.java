@@ -36,7 +36,7 @@ public class PatientService {
     }
     //Quest4A1 get by lastname
     public List<Patient> getPatientByLastName(String lastName){
-        return patientRepo.findByLastName(lastName);                
+        return patientRepo.findByLastNameIgnoreCaseOrderByFirstNameAsc(lastName);                
     } 
     //Quest5A4 get patients by doctor id
     public List<Patient> getPatientsByDoctor(UUID doctorId) {
