@@ -1,15 +1,21 @@
 package kigali.clinic.rw.service;
 
 import java.util.UUID;
+import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.sql.Date;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import kigali.clinic.rw.domain.Appointment;
+import kigali.clinic.rw.domain.AppointmentStatus;
 import kigali.clinic.rw.domain.Patient;
 import kigali.clinic.rw.repository.PatientRepository;
 import kigali.clinic.rw.repository.DoctorRepository;
+import kigali.clinic.rw.repository.AppointmentRepository;
 
 @Service 
 public class PatientService {
@@ -19,6 +25,9 @@ public class PatientService {
 
     @Autowired 
     private DoctorRepository doctorRepo;
+
+    @Autowired 
+    private AppointmentRepository appointmentRepo;
 
     public String savePatient(Patient patient) {
         patientRepo.save(patient);
@@ -75,6 +84,21 @@ public class PatientService {
             return "No patient found with id " + id;
         }
     }
+    //Part 2 C3
+    
+    // Part 2 D2: Get upcoming appointments of a patient
+    public List<Appointment> getUpcomingAppointments(String ssNumber) {
+        Optional<Patient> existingPatient = patientRepo.findBySsNumber(ssNumber);
+
+        if (existingPatient.isEmpty()) {
+            return null;
+        }
+        Date today = Date.valueOf(LocalDate.now());
+        List<AppointmentStatus> statuses = Arrays.asList(AppointmentStatus.SCHEDULED, AppointmentStatus.CONFIRMED);
+
+        return appointmentRepo.findByPatientAndAppointmentDateGreaterThanEqualAndStatusInOrderByAppointmentDateAsc(existingPatient.get(),today,statuses);
+    }
+
 
     
 }

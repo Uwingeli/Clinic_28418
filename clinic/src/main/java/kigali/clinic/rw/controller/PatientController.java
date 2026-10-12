@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 
 import kigali.clinic.rw.service.PatientService;
+import kigali.clinic.rw.domain.Appointment;
 import kigali.clinic.rw.domain.Patient;
 
 
@@ -59,9 +60,6 @@ public class PatientController {
     @GetMapping (value = "/by-last-name", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getPatientByLastName(@RequestParam String lastName){
         List<Patient> patients = patientService.getPatientByLastName(lastName);
-        if (patients.isEmpty()) {
-            return new ResponseEntity<>(patients, HttpStatus.OK);  
-        }
         return new ResponseEntity<>(patients, HttpStatus.OK);
     }
     //Quest5A4 get patients by doctor id
@@ -99,6 +97,19 @@ public class PatientController {
         String returnedMessage = patientService.deletePatient(id);
         return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
     }
+
+    
+    // Part 2 D2; Get patient's upcoming appointments
+    @GetMapping(value = "/{ssNumber}/upcoming", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getUpcomingAppointments( @PathVariable String ssNumber) {
+
+        List<Appointment> appointments = patientService.getUpcomingAppointments(ssNumber);
+        if (appointments == null) {
+            return new ResponseEntity<>("That patient with that ssnumber does not exist", HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(appointments, HttpStatus.OK);
+    }
+
     
     
 

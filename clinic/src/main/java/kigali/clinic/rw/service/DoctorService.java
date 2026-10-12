@@ -3,12 +3,15 @@ package kigali.clinic.rw.service;
 import java.util.List;
 import java.util.UUID;
 import java.util.Optional;
+import java.sql.Date;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 
 import kigali.clinic.rw.domain.Doctor;
+import kigali.clinic.rw.domain.Appointment;
+import kigali.clinic.rw.domain.AppointmentStatus;
 import kigali.clinic.rw.domain.Office;
 import kigali.clinic.rw.domain.Specialization;
 import kigali.clinic.rw.repository.SpecializationRepository;
@@ -17,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import kigali.clinic.rw.repository.DoctorRepository;
 import kigali.clinic.rw.repository.OfficeRepository;
+import kigali.clinic.rw.repository.AppointmentRepository;
 
 @Service 
 public class DoctorService {
@@ -30,6 +34,9 @@ public class DoctorService {
 
     @Autowired
     private SpecializationRepository specializationRepo;
+
+    @Autowired
+    private AppointmentRepository appointmentRepo;
 
     public String saveDoctor(Doctor doctor, int officeNUmber) {
         
@@ -153,5 +160,21 @@ public class DoctorService {
         doctorRepo.save(doctor);
         return "Office changed successfully";
     }
+    //Returning doctor's appointments, with no cancelled one
+    public List<Appointment> getDoctorAgenda(UUID doctorId, Date date) {
+        Optional<Doctor> existingDoctor = doctorRepo.findById(doctorId);
+
+        if (existingDoctor.isEmpty()) {
+            return null;
+        }
+
+        return appointmentRepo.findByDoctorAndAppointmentsDateAndStatusNot(existingDoctor.get(), date, AppointmentStatus.CANCELLED);
+    }   
+    
+    // Part 2 D3: Search doctors by name
+    public List<Doctor> searchDoctorsByName(String name) {
+        return doctorRepo.searchDoctorsByName(name);
+    }
+
 
 }

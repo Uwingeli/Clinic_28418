@@ -28,6 +28,9 @@ public interface OfficeRepository  extends JpaRepository<Office,UUID>{
     @Query("SELECT o FROM Office o WHERE NOT EXISTS (SELECT d FROM Doctor d WHERE d.office = o) ORDER BY o.officeNumber ASC")
     List<Office> findFreeOffices();
 
+    //Part2 C4
+    long countByDoctorIsNull();
+
    
 
 }

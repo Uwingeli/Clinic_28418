@@ -2,9 +2,12 @@ package kigali.clinic.rw.controller;
 
 import java.util.List;
 import java.util.UUID;
+import java.sql.Date;
+
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,6 +20,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import kigali.clinic.rw.domain.Appointment;
 import kigali.clinic.rw.domain.Doctor;
 import kigali.clinic.rw.service.DoctorService;
 
@@ -70,6 +74,19 @@ public class DoctorController {
             return new ResponseEntity<>("No doctors found without office", HttpStatus.NOT_FOUND);  
         }
         return new ResponseEntity<>(doctors, HttpStatus.OK);
+    }
+
+    //get doctor's appointments, with no cancelled one Part2 D1
+    @GetMapping  (value="/{doctorId}/agenda", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getDoctorAgenda(@PathVariable UUID doctorId, @RequestParam @DateTimeFormat (iso = DateTimeFormat.ISO.DATE) Date date) {
+        List<Appointment> agenda = doctorService.getDoctorAgenda(doctorId, date);
+
+        if (agenda == null) {
+            return new ResponseEntity<>("The doctor with that id does not exist", HttpStatus.NOT_FOUND);
+
+
+        }
+        return new ResponseEntity<>(agenda, HttpStatus.OK);
     }
     
 
@@ -127,5 +144,16 @@ public class DoctorController {
         }
         return new ResponseEntity<>(message, HttpStatus.OK);
     }
+    //Search doctors by name
+    
+    // Part 2 D3: Search doctors by name
+    @GetMapping(value = "/search",produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> searchDoctorsByName(@RequestParam String name) {
+        List<Doctor> doctors = doctorService.searchDoctorsByName(name);
+        return new ResponseEntity<>(doctors, HttpStatus.OK);
+    }
+
+   
+
 
 }

@@ -32,7 +32,7 @@ public class Patient {
     @Column (name="date_of_birth")
     private Date dateOfBirth;
 
-    @Column (name="ss_number")
+    @Column (name="ss_number", unique = true)
     private String ssNumber;
 
     @OneToMany (mappedBy = "patient")
