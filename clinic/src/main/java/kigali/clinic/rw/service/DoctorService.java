@@ -168,13 +168,22 @@ public class DoctorService {
             return null;
         }
 
-        return appointmentRepo.findByDoctorAndAppointmentsDateAndStatusNot(existingDoctor.get(), date, AppointmentStatus.CANCELLED);
+        return appointmentRepo.findByDoctorAndAppointmentDateAndStatusNot(existingDoctor.get(), date, AppointmentStatus.CANCELLED);
     }   
     
     // Part 2 D3: Search doctors by name
     public List<Doctor> searchDoctorsByName(String name) {
         return doctorRepo.searchDoctorsByName(name);
     }
+    // Part 2 Bonus 2: Doctor workload
+    
+    // Part 2 Bonus 2: Get doctor workload
+    public List<Object[]> getDoctorWorkload(Date start, Date end) {
+
+        return appointmentRepo.findDoctorWorkload( start, end, AppointmentStatus.COMPLETED);
+    }
+            
+
 
 
 }

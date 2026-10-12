@@ -96,5 +96,9 @@ public class PrescriptionService {
 
         return "Prescription deleted successfully";
     }
+    // Bonus 1: Most prescribed medicines
+    public List<Object[]> getMostPrescribedMedicines() {
+        return prescriptionRepo.findMostPrescribedMedicines();
+    }
 }
 

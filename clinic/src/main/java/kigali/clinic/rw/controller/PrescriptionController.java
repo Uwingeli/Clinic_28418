@@ -7,8 +7,10 @@ import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 
 import kigali.clinic.rw.domain.Appointment;
 import kigali.clinic.rw.domain.Prescription;
@@ -92,5 +94,14 @@ public class PrescriptionController {
             return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
         }
         return new ResponseEntity<>(message, HttpStatus.OK);
+    }
+
+    // Bonus 1: Most prescribed medicines
+    @GetMapping(value = "/stats/top-medicines", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getMostPrescribedMedicines() {
+
+        List<Object[]> medicines =prescriptionService.getMostPrescribedMedicines();
+
+    return new ResponseEntity<>(medicines, HttpStatus.OK);
     }
 }

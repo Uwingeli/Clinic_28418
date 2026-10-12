@@ -153,6 +153,14 @@ public class DoctorController {
         return new ResponseEntity<>(doctors, HttpStatus.OK);
     }
 
+    //Part2 Bonus 2 Doctor workload
+     @GetMapping(value = "/workload",produces = MediaType.APPLICATION_JSON_VALUE)
+
+     public ResponseEntity<?> getDoctorWorkload(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) Date start, @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) Date end) {
+         List<Object[]> doctorWorkload = doctorService.getDoctorWorkload(start, end);
+         return new ResponseEntity<>(doctorWorkload, HttpStatus.OK);
+     }
+
    
 
 

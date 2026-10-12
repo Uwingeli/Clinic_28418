@@ -37,10 +37,14 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
     @Query("DELETE FROM Appointment a WHERE a.status = kigali.clinic.rw.domain.AppointmentStatus.CANCELLED AND a.appointmentDate < :date")
     int deleteCancelledBefore(@Param("date") Date date);
 
-    List<Appointment> findByDoctorAndAppointmentsDateAndStatusNot(Doctor doctor, Date appointmentDate, AppointmentStatus status);
+    List<Appointment> findByDoctorAndAppointmentDateAndStatusNot(Doctor doctor, Date appointmentDate, AppointmentStatus status);
 
     List<Appointment> findByPatientAndAppointmentDateGreaterThanEqualAndStatusInOrderByAppointmentDateAsc(Patient patient, Date appintmentDate, List<AppointmentStatus> statuses);
     
     long countByAppointmentDate(Date appointmentDate);
     long countByStatus(AppointmentStatus status);
+
+    // Part 2 Bonus 2: Doctor workload
+    @Query("SELECT d.firstName, d.lastName, COUNT(a) FROM Appointment a JOIN a.doctor d WHERE a.status = :status AND a.appointmentDate BETWEEN :start AND :end GROUP BY d.id, d.firstName, d.lastName ORDER BY COUNT(a) DESC")
+    List<Object[]> findDoctorWorkload(@Param("start") Date start, @Param("end") Date end, @Param("status") AppointmentStatus status);
 }

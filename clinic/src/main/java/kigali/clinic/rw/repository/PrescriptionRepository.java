@@ -25,4 +25,8 @@ public interface PrescriptionRepository
     // Part 2(C4) Prescription UDP 
     boolean existsByAppointment(Appointment appointment);
 
+    // Bonus 1: Most prescribed medicines
+    @Query("SELECT p.medicineName, COUNT(p) FROM Prescription p GROUP BY p.medicineName ORDER BY COUNT(p) DESC")
+    List<Object[]> findMostPrescribedMedicines();
+
 }
