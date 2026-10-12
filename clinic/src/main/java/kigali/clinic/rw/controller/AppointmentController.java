@@ -130,6 +130,14 @@ public class AppointmentController {
     @DeleteMapping (value = "/delete/{id}")
     public ResponseEntity<?> deleteAppointment(@PathVariable UUID id){
         String returnedMessage = appointmentService.deleteAppointment(id);
+
+        if (returnedMessage.equals("No appointment found with id " + id)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
+        }
+
+        if(returnedMessage.equals("This Appointment has prescriptions. Please delete prescriptions first.")) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
+        }
         return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
     }
     //Absent doctor

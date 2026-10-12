@@ -15,6 +15,8 @@ import kigali.clinic.rw.domain.Appointment;
 import kigali.clinic.rw.domain.Doctor;
 import kigali.clinic.rw.domain.Patient;
 import kigali.clinic.rw.domain.AppointmentStatus;
+
+import kigali.clinic.rw.repository.PrescriptionRepository;
 import kigali.clinic.rw.repository.AppointmentRepository;
 import kigali.clinic.rw.repository.DoctorRepository;
 import kigali.clinic.rw.repository.PatientRepository;
@@ -31,6 +33,9 @@ public class AppointmentService {
 
     @Autowired
     private DoctorRepository doctorRepo;
+
+    @Autowired
+    private PrescriptionRepository prescriptionRepo;
 
     public String saveAppointment(Appointment appointment){
 
@@ -191,13 +196,22 @@ public class AppointmentService {
     }
 
     public String deleteAppointment(UUID id){
+        Optional<Appointment> existingAppointment = appointmentRepo.findById(id);
 
-        if (appointmentRepo.existsById(id)) {
-            appointmentRepo.deleteById(id);
-            return "Appointment deleted successfully";
-        } else {
+        if (existingAppointment.isEmpty()) {
             return "No appointment found with id " + id;
         }
+        Appointment appointment = existingAppointment.get();
+
+        //Part2 We have to add condition to prottect appointments that have prescriptions
+        boolean hasPrescriptions = prescriptionRepo.existsByAppointment(appointment);
+
+        if (hasPrescriptions) {
+            return "This Appointment has prescriptions. Please delete prescriptions first.";
+        }
+        appointmentRepo.delete(appointment);
+        return " Appointmentment deleted successfully";
+
     }
     //Absent doctor
     @Transactional
