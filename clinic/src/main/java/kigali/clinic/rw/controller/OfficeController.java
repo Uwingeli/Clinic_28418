@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import kigali.clinic.rw.domain.Office;
 import kigali.clinic.rw.service.OfficeService;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController 
 @RequestMapping (value = "/api/offices")
+@CrossOrigin(origins = "http://localhost:5173")
 public class OfficeController {
   
     @Autowired 
